@@ -1,0 +1,10 @@
+                                                   The Jenner System              08:58 Tuesday, December 15, 2026     1
+
+Countries_Purchasing_Rock           Sale   Percent
+--------------------------------------------------
+Canada                             $4.95    29.41%
+Norway                             $3.96    23.53%
+USA                                $2.97    17.65%
+Germany                            $1.98    11.76%
+Brazil                             $1.98    11.76%
+CzechRep                           $0.99     5.88%

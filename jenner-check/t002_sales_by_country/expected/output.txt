@@ -1,0 +1,13 @@
+                                                   The Jenner System              08:58 Tuesday, December 15, 2026     1
+
+Country             Sales  Percentage
+-------------------------------------
+USA                $61.51      34.10%
+Brazil             $48.56      26.92%
+Canada             $26.73      14.82%
+CzechRep           $12.88       7.14%
+Denmark             $8.91       4.94%
+Norway              $7.92       4.39%
+Belgium             $5.94       3.29%
+Germany             $3.96       2.20%
+Austria             $3.96       2.20%

@@ -1,0 +1,8 @@
+                                                   The Jenner System              08:58 Tuesday, December 15, 2026     1
+
+     GID  Name                          Sales  Percent_of_Sales  Nbr_of_Tracks  Percent_of_total_tracks
+-------------------------------------------------------------------------------------------------------
+       3  Metal                        $16.88            35.48%              5                   50.00%
+       1  Rock                         $16.83            35.38%              8                   80.00%
+       2  Jazz                         $10.89            22.89%              5                   50.00%
+       5  Latin                         $2.97             6.24%              2                   20.00%
