@@ -1,0 +1,7 @@
+                                                   The Jenner System              08:58 Tuesday, December 15, 2026     1
+
+Employee    Nbr_corporate_clients          Sales
+------------------------------------------------
+Jane                            4         $45.62
+Margaret                        3         $22.82
+Steve                           3         $33.67

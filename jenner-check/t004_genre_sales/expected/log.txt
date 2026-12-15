@@ -1,0 +1,160 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* small stand-in for the Chinook tables the queries read (same column names and types) */
+4          libname chinook ".";
+NOTE: Libref CHINOOK was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_425a423e27cb4aeab0938631433c100c
+5
+6          data chinook.customers;
+7            input CustomerId FirstName :$10. LastName :$10. Company :$12. Country :$10. SupportRepId;
+8            datalines;
+29         ;
+30         run;
+
+NOTE: The data set CHINOOK.CUSTOMERS has 20 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         data chinook.invoices;
+33           input InvoiceId CustomerId date :date9. Total;
+34           InvoiceDate = dhms(date, 0, 0, 0);
+35           format InvoiceDate datetime20.;
+36           drop date;
+37           datalines;
+64         ;
+65         run;
+
+NOTE: The data set CHINOOK.INVOICES has 26 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67         data chinook.genres;
+68           input GenreId Name :$20.;
+69           datalines;
+75         ;
+76         run;
+
+NOTE: The data set CHINOOK.GENRES has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78         data chinook.media_types;
+79           input MediaTypeId Name :$25.;
+80           datalines;
+84         ;
+85         run;
+
+NOTE: The data set CHINOOK.MEDIA_TYPES has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87         data chinook.artists;
+88           input ArtistId Name :$20.;
+89           datalines;
+95         ;
+96         run;
+
+NOTE: The data set CHINOOK.ARTISTS has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98         data chinook.albums;
+99           input AlbumId Title :$25. ArtistId;
+100          datalines;
+107        ;
+108        run;
+
+NOTE: The data set CHINOOK.ALBUMS has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109
+110        data chinook.tracks;
+111          input TrackId Name :$25. AlbumId MediaTypeId GenreId UnitPrice Bytes;
+112          datalines;
+123        ;
+124        run;
+
+NOTE: The data set CHINOOK.TRACKS has 10 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125
+126        data chinook.invoice_items;
+127          input InvoiceLineId InvoiceId TrackId UnitPrice Quantity;
+128          datalines;
+149        ;
+150        run;
+
+NOTE: The data set CHINOOK.INVOICE_ITEMS has 20 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151
+152        data chinook.employees;
+153          input EmployeeId LastName :$10. FirstName :$10. Title :$20. bd :date9. hd :date9.;
+154          Title = translate(Title, ' ', '_');
+155          BirthDate = dhms(bd, 0, 0, 0);
+156          HireDate = dhms(hd, 0, 0, 0);
+157          format BirthDate HireDate datetime20.;
+158          drop bd hd;
+159          datalines;
+165        ;
+166        run;
+
+NOTE: The data set CHINOOK.EMPLOYEES has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+167
+168         /* 1. */
+169        /* Sales by Genres */
+170
+171
+172        PROC SQL OUTOBS=5;
+173
+174        SELECT g.genreid AS GID,
+175        	   g.Name AS Name,
+176               sum(ii.quantity * ii.unitprice) FORMAT=DOLLAR13.2 AS Sales,
+177        	   sum(ii.quantity * ii.unitprice)/(SELECT sum(quantity * unitprice) FROM chinook.invoice_items) FORMAT=Percent8.2 AS Percent_of_Sales,
+178               count(ii.trackid) AS Nbr_of_Tracks,
+179        	   count(ii.trackid)/(SELECT count(trackid) FROM Chinook.tracks) FORMAT=Percent8.2 AS Percent_of_total_tracks
+180        FROM chinook.genres AS g,
+181        	 chinook.tracks AS t,
+182        	 chinook.invoice_items AS ii
+183        WHERE g.genreid = t.genreid AND
+184        	  t.trackid = ii.trackid
+185        GROUP BY 1, 2
+186        ORDER BY 3 DESC;
+187
+188        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
